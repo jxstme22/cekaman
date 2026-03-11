@@ -145,7 +145,7 @@ Response shape (simplified):
 ### 1) Backend
 
 ```bash
-cd /Users/welly/cekaman
+cd cekaman
 python3 -m venv backend/.venv
 source backend/.venv/bin/activate
 python -m pip install --upgrade pip
@@ -161,7 +161,7 @@ Backend endpoints:
 ### 2) Frontend
 
 ```bash
-cd /Users/welly/cekaman/frontend
+cd frontend
 python3 -m http.server 5500
 ```
 
@@ -191,7 +191,7 @@ Copy `.env.example` to `.env` and adjust values.
 ## Testing
 
 ```bash
-cd /Users/welly/cekaman/backend
+cd backend
 source .venv/bin/activate
 pytest -q
 ```
