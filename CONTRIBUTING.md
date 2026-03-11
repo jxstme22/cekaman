@@ -8,6 +8,8 @@ Thanks for contributing.
 2. Install dependencies from `requirements.txt`.
 3. Run backend and frontend using commands in `README.md`.
 4. Run tests before opening a PR.
+5. Run leak check to avoid committing local machine/account paths:
+   - `python scripts/check_no_local_paths.py`
 
 ## Branch and Commit Guidance
 
@@ -20,6 +22,7 @@ Thanks for contributing.
 
 - [ ] Tests pass locally (`cd backend && pytest -q`).
 - [ ] No secrets were added (`.env` must not be committed).
+- [ ] No local machine path/account leak (`python scripts/check_no_local_paths.py` passes).
 - [ ] Docs updated for behavior/config changes.
 - [ ] Backward compatibility is maintained unless explicitly discussed.
 
