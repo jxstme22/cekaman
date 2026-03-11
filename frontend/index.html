@@ -1,0 +1,270 @@
+<!DOCTYPE html>
+<html lang="id">
+  <head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CekAman — Deteksi Penipuan Indonesia</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link
+      href="https://fonts.googleapis.com/css2?family=Syne:wght@400;500;600;700;800&family=DM+Sans:opsz,wght@9..40,300;9..40,400;9..40,500&display=swap"
+      rel="stylesheet"
+    >
+    <link rel="stylesheet" href="./styles.css">
+  </head>
+  <body>
+    <div class="glow"></div>
+
+    <div class="app">
+      <header>
+        <div class="badge">
+          <span class="dot"></span>
+          CekAman &middot; Powered with Qwen3.5:9B
+        </div>
+
+        <h1>
+          <span class="kt">JANGAN JADI</span>
+          <span class="kp">
+            <span class="kr">KORBAN</span>
+            <span class="hl">PENIPUAN</span>
+          </span>
+        </h1>
+
+        <p class="sub">
+          Kirim konten mencurigakan dari kanal apa pun. AI lokal kami memeriksa teks,
+          gambar, dan tautan dalam hitungan detik.
+        </p>
+
+        <div class="tags">
+          <span class="tag">&#127970; Phishing Bank</span>
+          <span class="tag">&#128188; Lowongan Kerja Palsu</span>
+          <span class="tag">&#128230; Paket/Bea Cukai Palsu</span>
+          <span class="tag">&#128274; Pengambilalihan Akun</span>
+          <span class="tag">&#128184; Pinjol/Utang Palsu</span>
+        </div>
+      </header>
+
+      <div id="vi">
+        <div class="card">
+          <div class="lbl">
+            <span>&#128172;</span>
+            Masukkan Teks
+          </div>
+
+          <textarea
+            id="tx"
+            placeholder='Contoh: "Selamat! Akun Anda memenangkan hadiah Rp 50 juta. Verifikasi sekarang..."'
+            rows="5"
+          ></textarea>
+
+          <div class="div">
+            <span>atau lampirkan gambar</span>
+          </div>
+
+          <div id="drop" class="drop">
+            <input id="fi" type="file" accept="image/*" class="hidden">
+            <div class="di">&#128444;&#65039;</div>
+            <div class="dt">
+              <strong>Pilih gambar</strong> atau seret ke sini
+              <br>
+              <small>Screenshot chat, email, website, atau dokumen mencurigakan</small>
+            </div>
+          </div>
+
+          <div id="ipw" class="hidden">
+            <div class="ipw">
+              <img id="ip" src="" alt="preview">
+              <button class="rmi" id="remove-image-btn">&#10005;</button>
+            </div>
+          </div>
+
+          <div class="lbl lbl-channel-source">
+            <span>&#128241;</span>
+            Kanal Sumber
+          </div>
+
+          <div class="srcs">
+            <button class="src on" data-s="sms">
+              <span class="sic">&#128242;</span>
+              SMS
+            </button>
+            <button class="src" data-s="telegram">
+              <span class="sic">&#9992;&#65039;</span>
+              Telegram
+            </button>
+            <button class="src" data-s="email">
+              <span class="sic">&#128231;</span>
+              Email
+            </button>
+            <button class="src" data-s="website">
+              <span class="sic">&#127760;</span>
+              Website
+            </button>
+          </div>
+
+          <button class="sbtn" id="sb" disabled>
+            &#128269; Periksa Sekarang
+          </button>
+        </div>
+
+        <div class="exs">
+          <div class="exlbl">&#128161; Coba contoh kasus</div>
+
+          <button class="exi" data-example-index="0">
+            <span class="exic">&#127970;</span>
+            <div>
+              <div class="ext">Phishing Bank</div>
+              <div class="extt">
+                [BCA] Akun Anda terdeteksi aktivitas mencurigakan. Verifikasi OTP segera atau akun diblokir.
+                Klik: http://bca-verifikasi.xyz/secure
+              </div>
+            </div>
+          </button>
+
+          <button class="exi" data-example-index="1">
+            <span class="exic">&#128188;</span>
+            <div>
+              <div class="ext">Lowongan Kerja Palsu</div>
+              <div class="extt">
+                Lowongan kerja part time dari rumah. Tugas mudah like &amp; subscribe. Untuk aktivasi,
+                transfer biaya admin Rp150.000 terlebih dahulu.
+              </div>
+            </div>
+          </button>
+
+          <button class="exi" data-example-index="2">
+            <span class="exic">&#128230;</span>
+            <div>
+              <div class="ext">Paket/Bea Cukai Palsu</div>
+              <div class="extt">
+                Paket Anda tertahan bea cukai. Konfirmasi alamat dan bayar ongkir kurang hari ini
+                di http://kurir-validasi.site.
+              </div>
+            </div>
+          </button>
+
+          <button class="exi" data-example-index="3">
+            <span class="exic">&#128274;</span>
+            <div>
+              <div class="ext">Pengambilalihan Akun</div>
+              <div class="extt">
+                Ada login mencurigakan di akun Anda. Masukkan kode pemulihan 6 digit untuk mengamankan
+                akun sekarang juga.
+              </div>
+            </div>
+          </button>
+
+          <button class="exi" data-example-index="4">
+            <span class="exic">&#9989;</span>
+            <div>
+              <div class="ext">Notifikasi Resmi</div>
+              <div class="extt">
+                BCA: Transaksi berhasil. Pembelian di Indomaret Rp 85.000. Saldo: Rp 2.450.000.
+                25/01/2025 14:32. Bukan transaksi Anda? Hubungi 1500888.
+              </div>
+            </div>
+          </button>
+        </div>
+      </div>
+
+      <div id="vs" class="hidden">
+        <div class="scanning">
+          <div class="ring"></div>
+          <div class="sct">Sedang Menganalisis...</div>
+          <div class="scs">Model AI lokal sedang memeriksa konten Anda</div>
+
+          <div class="steps">
+            <div class="step active" id="s0">
+              <div class="sdot"></div>
+              &#128292; Analisis teks &amp; konteks
+            </div>
+            <div class="step" id="s1">
+              <div class="sdot"></div>
+              &#128444;&#65039; Periksa gambar &amp; logo
+            </div>
+            <div class="step" id="s2">
+              <div class="sdot"></div>
+              &#128279; Scan link &amp; domain
+            </div>
+            <div class="step" id="s3">
+              <div class="sdot"></div>
+              &#9878;&#65039; Susun hasil akhir
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div id="vr" class="hidden">
+        <div id="eb" class="eb hidden">
+          <span class="alert-icon">&#9888;&#65039;</span>
+          <div>
+            <div class="alert-title">Tidak dapat terhubung ke server</div>
+            <div id="em" class="alert-message"></div>
+          </div>
+        </div>
+
+        <div id="rc" class="res hidden">
+          <div class="rh">
+            <div id="rb" class="rbg aman">
+              <div id="rs" class="rsc">0</div>
+              <div class="rof">/ 100</div>
+            </div>
+
+            <div>
+              <div id="rl" class="rlv aman"></div>
+              <div id="rt" class="rti"></div>
+              <div id="rsu" class="rsu"></div>
+            </div>
+          </div>
+
+          <div class="mw">
+            <div class="mt">
+              <div id="rm" class="mf aman"></div>
+            </div>
+          </div>
+
+          <div id="rw" class="sec hidden">
+            <div class="slbl">Tanda-tanda Bahaya</div>
+            <div id="rwb"></div>
+          </div>
+
+          <div class="sec">
+            <div class="slbl">Analisis AI (Bahasa Indonesia)</div>
+            <div class="ai">
+              <div class="aih">
+                <div class="ait">Ringkasan Model</div>
+                <div id="aim" class="aim">Sumber: Rule-based</div>
+              </div>
+              <div id="aid" class="aid"></div>
+            </div>
+          </div>
+
+          <div class="sec">
+            <div class="slbl">Saran Kami</div>
+            <div id="ra" class="ab">
+              <span class="advice-icon">&#128161;</span>
+              <span></span>
+            </div>
+          </div>
+
+          <div id="ag" class="sec hidden">
+            <div class="slbl">Detail Analisis Mesin</div>
+            <div id="agb" class="ags"></div>
+          </div>
+        </div>
+
+        <div class="rrow">
+          <button class="rbtn" id="reset-btn">&#8592; Periksa Pesan Lain</button>
+        </div>
+      </div>
+    </div>
+
+    <footer>
+      CekAman &mdash; Open Source &middot; AI berjalan <strong>100% lokal</strong> &middot;
+      Data Anda tidak dikirim ke server eksternal
+      <br>
+      <span>Dibuat untuk membantu verifikasi konten mencurigakan dari chat, email, SMS, dan website</span>
+    </footer>
+
+    <script src="./app.js" defer></script>
+  </body>
+</html>
