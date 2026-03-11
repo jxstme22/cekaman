@@ -34,3 +34,7 @@ tmp/
 
 # Planning artifacts
 .planning/
+
+# Do not publish workflow/scripts in remote repo
+.github/
+scripts/
